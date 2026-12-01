@@ -357,6 +357,17 @@
             color: #f7d9a2;
             opacity: 1;
         }
+
+        .app-location {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .app-location label {
+            margin: 0;
+        }
     </style>
 </head>
 
@@ -381,7 +392,19 @@
 
                 <div class="search-box" aria-label="Search services">
                     <span aria-hidden="true">🔎</span>
-                    <input type="search" placeholder="Search service or task" />
+                    <input type="search" id="appServiceSearch" placeholder="Search service or task" />
+                </div>
+
+                <div class="app-location">
+                    <label>Country
+                        <select id="appCountry">
+                            <option value="USA">United States</option>
+                            <option value="IN">India</option>
+                        </select>
+                    </label>
+                    <label>City
+                        <select id="appCity"></select>
+                    </label>
                 </div>
             </section>
 
@@ -398,34 +421,7 @@
                 <a href="#" class="see-all">See all</a>
             </div>
 
-            <div class="service-list">
-                <article class="service-card">
-                    <div class="service-icon">🧹</div>
-                    <div class="service-meta">
-                        <strong>Home Cleaning</strong>
-                        <span>Deep clean & regular upkeep</span>
-                    </div>
-                    <div class="service-price">From $49</div>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-icon">📦</div>
-                    <div class="service-meta">
-                        <strong>Moving Help</strong>
-                        <span>Loading, carrying & room setup</span>
-                    </div>
-                    <div class="service-price">From $79</div>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-icon">🔧</div>
-                    <div class="service-meta">
-                        <strong>Plumbing</strong>
-                        <span>Leak fixes & fixture installs</span>
-                    </div>
-                    <div class="service-price">From $59</div>
-                </article>
-            </div>
+            <div class="service-list" id="appServiceList"></div>
 
             <section class="booking-card">
                 <h3>Book a service</h3>
@@ -433,24 +429,12 @@
                     <div class="form-grid">
                         <label>
                             Service
-                            <select name="service">
-                                <option>Home Cleaning</option>
-                                <option>Moving Help</option>
-                                <option>Furniture Setup</option>
-                                <option>Electrical Work</option>
-                                <option>Plumbing</option>
-                            </select>
+                            <select name="service" id="appBookingService"></select>
                         </label>
 
                         <label>
                             City
-                            <select name="city">
-                                <option>New York</option>
-                                <option>Los Angeles</option>
-                                <option>Chicago</option>
-                                <option>Miami</option>
-                                <option>Houston</option>
-                            </select>
+                            <select name="city" id="appBookingCity"></select>
                         </label>
 
                         <label>
@@ -474,6 +458,95 @@
     </nav>
 
     <script>
+        const APP_CATALOG = {
+            USA: {
+                cities: ['New York', 'Los Angeles', 'Chicago', 'Miami', 'Houston', 'Atlanta', 'Seattle', 'Dallas', 'Boston'],
+                services: [
+                    { name: 'Home Cleaning', icon: '🧹', description: 'Deep clean & regular upkeep', price: '$49' },
+                    { name: 'Moving Help', icon: '📦', description: 'Loading, carrying & room setup', price: '$79' },
+                    { name: 'Motel Move-In Support', icon: '🏨', description: 'Room setup & turnover support', price: '$69' },
+                    { name: 'Furniture Setup', icon: '🪑', description: 'Assembly & room placement', price: '$59' },
+                    { name: 'Electrical Work', icon: '⚡', description: 'Outlet, wiring & light support', price: '$89' },
+                    { name: 'Plumbing', icon: '🔧', description: 'Leak fixes & fixture installs', price: '$69' },
+                    { name: 'Driver Help', icon: '🚖', description: 'Local transport & errands', price: '$39' },
+                    { name: 'Old Age Care', icon: '🧓', description: 'Companionship & daily support', price: '$79' }
+                ]
+            },
+            IN: {
+                cities: ['Delhi', 'Mumbai', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Jaipur', 'Ahmedabad'],
+                services: [
+                    { name: 'Home Cleaning', icon: '🧹', description: 'Deep clean & regular upkeep', price: '₹499' },
+                    { name: 'Moving Help', icon: '📦', description: 'Loading, carrying & room setup', price: '₹799' },
+                    { name: 'Hotel Help', icon: '🏨', description: 'Room setup & guest turnover support', price: '₹699' },
+                    { name: 'Furniture Setup', icon: '🪑', description: 'Assembly & room placement', price: '₹599' },
+                    { name: 'Plumbing', icon: '🔧', description: 'Leak fixes & fixture installs', price: '₹699' },
+                    { name: 'Home Cook', icon: '👨‍🍳', description: 'Daily meals & meal preparation', price: '₹499' },
+                    { name: 'Nursing', icon: '🩹', description: 'At-home nursing support', price: '₹899' },
+                    { name: 'On-Demand Doctors', icon: '🩺', description: 'Non-emergency doctor consultation', price: '₹999' }
+                ]
+            }
+        };
+
+        const appCountry = document.getElementById('appCountry');
+        const appCity = document.getElementById('appCity');
+        const appBookingCity = document.getElementById('appBookingCity');
+        const appServiceList = document.getElementById('appServiceList');
+        const appBookingService = document.getElementById('appBookingService');
+        const appServiceSearch = document.getElementById('appServiceSearch');
+
+        function renderAppCountry(countryCode, preserveCity) {
+            const catalog = APP_CATALOG[countryCode];
+            if (!catalog) return;
+
+            const previousCity = preserveCity ? appCity.value : '';
+            appCity.innerHTML = catalog.cities.map(city => `<option>${city}</option>`).join('');
+            appBookingCity.innerHTML = catalog.cities.map(city => `<option>${city}</option>`).join('');
+
+            if (previousCity && catalog.cities.includes(previousCity)) {
+                appCity.value = previousCity;
+                appBookingCity.value = previousCity;
+            }
+
+            renderAppServices(appServiceSearch.value || '');
+        }
+
+        function renderAppServices(query) {
+            const catalog = APP_CATALOG[appCountry.value];
+            if (!catalog) return;
+
+            const normalizedQuery = query.trim().toLowerCase();
+            const visibleServices = catalog.services.filter(service =>
+                !normalizedQuery || `${service.name} ${service.description}`.toLowerCase().includes(normalizedQuery)
+            );
+
+            appServiceList.innerHTML = visibleServices.map(service => `
+                <article class="service-card" data-service="${service.name}">
+                    <div class="service-icon">${service.icon}</div>
+                    <div class="service-meta">
+                        <strong>${service.name}</strong>
+                        <span>${service.description}</span>
+                    </div>
+                    <div class="service-price">From ${service.price}</div>
+                </article>
+            `).join('') || '<p>No matching services in this country.</p>';
+
+            appBookingService.innerHTML = visibleServices.length
+                ? visibleServices.map(service => `<option>${service.name}</option>`).join('')
+                : '<option value="">No matching service</option>';
+        }
+
+        appCountry.addEventListener('change', () => {
+            localStorage.setItem('anywork_app_country', appCountry.value);
+            renderAppCountry(appCountry.value, false);
+        });
+        appCity.addEventListener('change', () => { appBookingCity.value = appCity.value; });
+        appBookingCity.addEventListener('change', () => { appCity.value = appBookingCity.value; });
+        appServiceSearch.addEventListener('input', () => renderAppServices(appServiceSearch.value));
+
+        const savedCountry = localStorage.getItem('anywork_app_country') || 'USA';
+        appCountry.value = APP_CATALOG[savedCountry] ? savedCountry : 'USA';
+        renderAppCountry(appCountry.value, false);
+
         const form = document.getElementById('bookingForm');
         const toast = document.getElementById('bookingToast');
         const getApiBaseUrl = () => {

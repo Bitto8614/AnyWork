@@ -1,320 +1,379 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>AnyWork365 Admin</title>
-    <!-- Favicon-->
-    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
-    <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
 
-    <style>
-      body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f6f9fc;
-        color: #18212f;
-        padding: 2rem;
-      }
-      .container {
-        max-width: 1100px;
-        margin: 0 auto;
-      }
-      h1 {
-        margin-bottom: 1rem;
-      }
-      .card {
-        background: white;
-        border: 1px solid #e2e8f0;
-        border-radius: 18px;
-        padding: 1.25rem;
-        box-shadow: 0 12px 24px rgba(18, 61, 138, 0.06);
-      }
-      .login-box {
-        max-width: 420px;
-        margin: 3rem auto;
-        background: white;
-        border: 1px solid #e2e8f0;
-        border-radius: 18px;
-        box-shadow: 0 12px 24px rgba(18, 61, 138, 0.06);
-        padding: 2rem;
-      }
-      .login-box h2 {
-        margin-top: 0;
-      }
-      .field {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 1rem;
-      }
-      .field label {
-        font-weight: 700;
-        color: #2d3e5f;
-      }
-      input, select, button {
-        padding: 0.72rem 0.8rem;
-        border-radius: 10px;
-        border: 1px solid #dfeaff;
-        font: inherit;
-      }
-      input {
-        background: #f7fbff;
-      }
-      button {
-        background: #123d8a;
-        color: white;
-        border: none;
-        cursor: pointer;
-        font-weight: 700;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 1rem;
-      }
-      th, td {
-        border-bottom: 1px solid #e2e8f0;
-        text-align: left;
-        padding: 0.85rem 0.6rem;
-        vertical-align: top;
-      }
-      th {
-        font-size: 0.9rem;
-        color: #59657a;
-      }
-      .status {
-        display: inline-block;
-        padding: 0.35rem 0.8rem;
-        border-radius: 999px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-transform: capitalize;
-        min-width: 88px;
-        text-align: center;
-      }
-      .pending, .new { background: #fff7e6; color: #a85d00; }
-      .approved, .contacted { background: #eaf7ee; color: #0f8a52; }
-      .rejected, .closed { background: #ffeaea; color: #c92c2c; }
-      .admin-summary {
-        margin-bottom: 1rem;
-        font-size: 1rem;
-        color: #59657a;
-      }
-      .empty {
-        padding: 1rem 0;
-        color: #59657a;
-      }
-      select {
-        min-width: 120px;
-        border: 1px solid #cfe0ff;
-        background: white;
-        color: #18212f;
-        font-weight: 600;
-      }
-      .error {
-        color: #b42318;
-        margin-top: 0.75rem;
-        min-height: 1.25rem;
-      }
-      .tabs {
-        display: flex;
-        gap: 0.5rem;
-        margin-bottom: 1rem;
-      }
-      .tab-btn {
-        background: white;
-        color: #123d8a;
-        border: 1px solid #cfe0ff;
-        font-weight: 700;
-      }
-      .tab-btn.active {
-        background: #123d8a;
-        color: white;
-      }
-      .delete-btn {
-        background: #ffeaea;
-        color: #c92c2c;
-        border: 1px solid #ffd0d0;
-        font-weight: 700;
-        padding: 0.4rem 0.7rem;
-        margin-left: 0.4rem;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="loginView" class="login-box">
-      <h2>AnyWork365 Admin Login</h2>
-      <div class="field">
-        <label for="adminUsername">Username</label>
-        <input id="adminUsername" type="text" placeholder="Enter username" autocomplete="username" />
-      </div>
-      <div class="field">
-        <label for="adminPassword">Password</label>
-        <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password" />
-      </div>
-      <button id="loginButton" type="button">Login</button>
-      <div id="loginError" class="error"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AnyWork365 Admin</title>
+  <!-- Favicon-->
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f6f9fc;
+      color: #18212f;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 12px 24px rgba(18, 61, 138, 0.06);
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 3rem auto;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 12px 24px rgba(18, 61, 138, 0.06);
+      padding: 2rem;
+    }
+
+    .login-box h2 {
+      margin-top: 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      font-weight: 700;
+      color: #2d3e5f;
+    }
+
+    input,
+    select,
+    button {
+      padding: 0.72rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #dfeaff;
+      font: inherit;
+    }
+
+    input {
+      background: #f7fbff;
+    }
+
+    button {
+      background: #123d8a;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      padding: 0.85rem 0.6rem;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.9rem;
+      color: #59657a;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      min-width: 88px;
+      text-align: center;
+    }
+
+    .pending,
+    .new {
+      background: #fff7e6;
+      color: #a85d00;
+    }
+
+    .approved,
+    .contacted {
+      background: #eaf7ee;
+      color: #0f8a52;
+    }
+
+    .rejected,
+    .closed {
+      background: #ffeaea;
+      color: #c92c2c;
+    }
+
+    .admin-summary {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      color: #59657a;
+    }
+
+    .empty {
+      padding: 1rem 0;
+      color: #59657a;
+    }
+
+    select {
+      min-width: 120px;
+      border: 1px solid #cfe0ff;
+      background: white;
+      color: #18212f;
+      font-weight: 600;
+    }
+
+    .error {
+      color: #b42318;
+      margin-top: 0.75rem;
+      min-height: 1.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: white;
+      color: #123d8a;
+      border: 1px solid #cfe0ff;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: #123d8a;
+      color: white;
+    }
+
+    .delete-btn {
+      background: #ffeaea;
+      color: #c92c2c;
+      border: 1px solid #ffd0d0;
+      font-weight: 700;
+      padding: 0.4rem 0.7rem;
+      margin-left: 0.4rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loginView" class="login-box">
+    <h2>AnyWork365 Admin Login</h2>
+    <div class="field">
+      <label for="adminUsername">Username</label>
+      <input id="adminUsername" type="text" placeholder="Enter username" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password" />
+    </div>
+    <button id="loginButton" type="button">Login</button>
+    <div id="loginError" class="error"></div>
+  </div>
+
+  <div id="adminView" class="container" style="display:none;">
+    <h1>AnyWork365 Admin Dashboard</h1>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabContacts">Contact Requests</button>
+      <button type="button" class="tab-btn" id="tabWorkers">Helper Applications</button>
+      <button type="button" class="tab-btn" id="tabServices">Manage Services</button>
+      <button type="button" class="tab-btn" id="tabShowcase">Worker Showcase</button>
+      <button type="button" class="tab-btn" id="tabReviews">Customer Reviews</button>
     </div>
 
-    <div id="adminView" class="container" style="display:none;">
-      <h1>AnyWork365 Admin Dashboard</h1>
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="tabContacts">Contact Requests</button>
-        <button type="button" class="tab-btn" id="tabWorkers">Helper Applications</button>
-        <button type="button" class="tab-btn" id="tabServices">Manage Services</button>
-        <button type="button" class="tab-btn" id="tabShowcase">Worker Showcase</button>
-      </div>
-
-      <div id="contactsPanel" class="card">
-        <div id="contactsSummary" class="admin-summary">Loading requests...</div>
-        <div id="contactList">Loading requests...</div>
-      </div>
-
-      <div id="workersPanel" class="card" style="display:none;">
-        <div id="adminSummary" class="admin-summary">Loading applicants...</div>
-        <div id="workerList">Loading applicants...</div>
-      </div>
-
-      <div id="servicesPanel" class="card" style="display:none;">
-        <div id="servicesSummary" class="admin-summary">Loading services...</div>
-        <div id="serviceList">Loading services...</div>
-        <h3>Add a service</h3>
-        <form id="addServiceForm" class="admin-form">
-          <input id="newServiceName" type="text" placeholder="Name" required />
-          <input id="newServiceSlug" type="text" placeholder="Slug (e.g. plumbing)" required />
-          <select id="newServiceCountry" required>
-            <option value="usa">USA</option>
-            <option value="india">India</option>
-          </select>
-          <input id="newServiceIcon" type="text" placeholder="Icon (emoji, optional)" />
-          <input id="newServiceImage" type="text" placeholder="Image URL (optional)" />
-          <input id="newServiceOrder" type="number" placeholder="Order" />
-          <textarea id="newServiceDescription" placeholder="Description" required></textarea>
-          <button type="submit">Add Service</button>
-          <div id="addServiceError" class="error"></div>
-        </form>
-      </div>
-
-      <div id="showcasePanel" class="card" style="display:none;">
-        <p style="color:#59657a; margin-top:0;">Only add real helpers who have agreed to be featured publicly with their photo, name, and a rating. Do not add placeholder or fabricated people.</p>
-        <div id="showcaseSummary" class="admin-summary">Loading showcase...</div>
-        <div id="showcaseListEl">Loading showcase...</div>
-        <h3>Add a showcase entry</h3>
-        <form id="addShowcaseForm" class="admin-form">
-          <input id="newShowcaseName" type="text" placeholder="Name" required />
-          <input id="newShowcaseRole" type="text" placeholder="Role (e.g. Plumbing helper)" required />
-          <select id="newShowcaseRating" required>
-            <option value="5">5 stars</option>
-            <option value="4">4 stars</option>
-            <option value="3">3 stars</option>
-            <option value="2">2 stars</option>
-            <option value="1">1 star</option>
-          </select>
-          <input id="newShowcasePhoto" type="text" placeholder="Photo URL (with their consent)" required />
-          <input id="newShowcaseOrder" type="number" placeholder="Order" />
-          <textarea id="newShowcaseBlurb" placeholder="Short blurb / customer feedback" required></textarea>
-          <button type="submit">Add Showcase Entry</button>
-          <div id="addShowcaseError" class="error"></div>
-        </form>
-      </div>
+    <div id="contactsPanel" class="card">
+      <div id="contactsSummary" class="admin-summary">Loading requests...</div>
+      <div id="contactList">Loading requests...</div>
     </div>
 
-    <script>
-      const API_BASE_URL = window.ANYWORK_API_URL || window.location.origin;
-      const loginView = document.getElementById('loginView');
-      const adminView = document.getElementById('adminView');
-      const loginError = document.getElementById('loginError');
-      const workerList = document.getElementById('workerList');
-      const adminSummary = document.getElementById('adminSummary');
-      const contactList = document.getElementById('contactList');
-      const contactsSummary = document.getElementById('contactsSummary');
-      const usernameInput = document.getElementById('adminUsername');
-      const passwordInput = document.getElementById('adminPassword');
-      const loginButton = document.getElementById('loginButton');
-      const tabContacts = document.getElementById('tabContacts');
-      const tabWorkers = document.getElementById('tabWorkers');
-      const tabServices = document.getElementById('tabServices');
-      const tabShowcase = document.getElementById('tabShowcase');
-      const contactsPanel = document.getElementById('contactsPanel');
-      const workersPanel = document.getElementById('workersPanel');
-      const servicesPanel = document.getElementById('servicesPanel');
-      const showcasePanel = document.getElementById('showcasePanel');
-      const serviceList = document.getElementById('serviceList');
-      const servicesSummary = document.getElementById('servicesSummary');
-      const addServiceForm = document.getElementById('addServiceForm');
-      const addServiceError = document.getElementById('addServiceError');
-      const showcaseListEl = document.getElementById('showcaseListEl');
-      const showcaseSummary = document.getElementById('showcaseSummary');
-      const addShowcaseForm = document.getElementById('addShowcaseForm');
-      const addShowcaseError = document.getElementById('addShowcaseError');
-      let adminUser = sessionStorage.getItem('anywork_admin_user') || '';
-      let adminPass = sessionStorage.getItem('anywork_admin_pass') || '';
+    <div id="workersPanel" class="card" style="display:none;">
+      <div id="adminSummary" class="admin-summary">Loading applicants...</div>
+      <div id="workerList">Loading applicants...</div>
+    </div>
 
-      function getAuthHeader(user, pass) {
-        return 'Basic ' + btoa(`${user}:${pass}`);
+    <div id="servicesPanel" class="card" style="display:none;">
+      <div id="servicesSummary" class="admin-summary">Loading services...</div>
+      <div id="serviceList">Loading services...</div>
+      <h3>Add a service</h3>
+      <form id="addServiceForm" class="admin-form">
+        <input id="newServiceName" type="text" placeholder="Name" required />
+        <input id="newServiceSlug" type="text" placeholder="Slug (e.g. plumbing)" required />
+        <select id="newServiceCountry" required>
+          <option value="usa">USA</option>
+          <option value="india">India</option>
+        </select>
+        <input id="newServiceIcon" type="text" placeholder="Icon (emoji, optional)" />
+        <input id="newServiceImage" type="text" placeholder="Image URL (optional)" />
+        <input id="newServiceOrder" type="number" placeholder="Order" />
+        <textarea id="newServiceDescription" placeholder="Description" required></textarea>
+        <button type="submit">Add Service</button>
+        <div id="addServiceError" class="error"></div>
+      </form>
+    </div>
+
+    <div id="showcasePanel" class="card" style="display:none;">
+      <p style="color:#59657a; margin-top:0;">Only add real helpers who have agreed to be featured publicly with their
+        photo, name, and a rating. Do not add placeholder or fabricated people.</p>
+      <div id="showcaseSummary" class="admin-summary">Loading showcase...</div>
+      <div id="showcaseListEl">Loading showcase...</div>
+      <h3>Add a showcase entry</h3>
+      <form id="addShowcaseForm" class="admin-form">
+        <input id="newShowcaseName" type="text" placeholder="Name" required />
+        <input id="newShowcaseRole" type="text" placeholder="Role (e.g. Plumbing helper)" required />
+        <select id="newShowcaseRating" required>
+          <option value="5">5 stars</option>
+          <option value="4">4 stars</option>
+          <option value="3">3 stars</option>
+          <option value="2">2 stars</option>
+          <option value="1">1 star</option>
+        </select>
+        <input id="newShowcasePhoto" type="text" placeholder="Photo URL (with their consent)" required />
+        <input id="newShowcaseOrder" type="number" placeholder="Order" />
+        <textarea id="newShowcaseBlurb" placeholder="Short blurb / customer feedback" required></textarea>
+        <button type="submit">Add Showcase Entry</button>
+        <div id="addShowcaseError" class="error"></div>
+      </form>
+    </div>
+
+    <div id="reviewsPanel" class="card" style="display:none;">
+      <div id="reviewsSummary" class="admin-summary">Loading reviews...</div>
+      <div id="reviewsList">Loading reviews...</div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = window.ANYWORK_API_URL || window.location.origin;
+    const loginView = document.getElementById('loginView');
+    const adminView = document.getElementById('adminView');
+    const loginError = document.getElementById('loginError');
+    const workerList = document.getElementById('workerList');
+    const adminSummary = document.getElementById('adminSummary');
+    const contactList = document.getElementById('contactList');
+    const contactsSummary = document.getElementById('contactsSummary');
+    const usernameInput = document.getElementById('adminUsername');
+    const passwordInput = document.getElementById('adminPassword');
+    const loginButton = document.getElementById('loginButton');
+    const tabContacts = document.getElementById('tabContacts');
+    const tabWorkers = document.getElementById('tabWorkers');
+    const tabServices = document.getElementById('tabServices');
+    const tabShowcase = document.getElementById('tabShowcase');
+    const tabReviews = document.getElementById('tabReviews');
+    const contactsPanel = document.getElementById('contactsPanel');
+    const workersPanel = document.getElementById('workersPanel');
+    const servicesPanel = document.getElementById('servicesPanel');
+    const showcasePanel = document.getElementById('showcasePanel');
+    const reviewsPanel = document.getElementById('reviewsPanel');
+    const serviceList = document.getElementById('serviceList');
+    const servicesSummary = document.getElementById('servicesSummary');
+    const addServiceForm = document.getElementById('addServiceForm');
+    const addServiceError = document.getElementById('addServiceError');
+    const showcaseListEl = document.getElementById('showcaseListEl');
+    const showcaseSummary = document.getElementById('showcaseSummary');
+    const addShowcaseForm = document.getElementById('addShowcaseForm');
+    const addShowcaseError = document.getElementById('addShowcaseError');
+    const reviewsSummary = document.getElementById('reviewsSummary');
+    const reviewsList = document.getElementById('reviewsList');
+    let adminUser = sessionStorage.getItem('anywork_admin_user') || '';
+    let adminPass = sessionStorage.getItem('anywork_admin_pass') || '';
+
+    function getAuthHeader(user, pass) {
+      return 'Basic ' + btoa(`${user}:${pass}`);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(String(value ?? ''));
+        return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+      } catch (error) {
+        return null;
       }
+    }
 
-      function escapeHtml(value) {
-        return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          '"': '&quot;',
-          "'": '&#39;'
-        }[char]));
-      }
+    function showTab(tab) {
+      tabContacts.classList.toggle('active', tab === 'contacts');
+      tabWorkers.classList.toggle('active', tab === 'workers');
+      tabServices.classList.toggle('active', tab === 'services');
+      tabShowcase.classList.toggle('active', tab === 'showcase');
+      tabReviews.classList.toggle('active', tab === 'reviews');
+      contactsPanel.style.display = tab === 'contacts' ? 'block' : 'none';
+      workersPanel.style.display = tab === 'workers' ? 'block' : 'none';
+      servicesPanel.style.display = tab === 'services' ? 'block' : 'none';
+      showcasePanel.style.display = tab === 'showcase' ? 'block' : 'none';
+      reviewsPanel.style.display = tab === 'reviews' ? 'block' : 'none';
+    }
 
-      function safeHttpUrl(value) {
-        try {
-          const url = new URL(String(value ?? ''));
-          return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
-        } catch (error) {
-          return null;
+    tabContacts.addEventListener('click', () => showTab('contacts'));
+    tabWorkers.addEventListener('click', () => showTab('workers'));
+    tabServices.addEventListener('click', () => showTab('services'));
+    tabShowcase.addEventListener('click', () => showTab('showcase'));
+    tabReviews.addEventListener('click', () => {
+      showTab('reviews');
+      fetchReviews();
+    });
+
+    async function fetchContacts() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/contact/list?t=${Date.now()}`, {
+          headers: {
+            'Authorization': getAuthHeader(adminUser, adminPass)
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Unauthorized');
         }
-      }
 
-      function showTab(tab) {
-        tabContacts.classList.toggle('active', tab === 'contacts');
-        tabWorkers.classList.toggle('active', tab === 'workers');
-        tabServices.classList.toggle('active', tab === 'services');
-        tabShowcase.classList.toggle('active', tab === 'showcase');
-        contactsPanel.style.display = tab === 'contacts' ? 'block' : 'none';
-        workersPanel.style.display = tab === 'workers' ? 'block' : 'none';
-        servicesPanel.style.display = tab === 'services' ? 'block' : 'none';
-        showcasePanel.style.display = tab === 'showcase' ? 'block' : 'none';
-      }
+        const data = await response.json();
+        const contacts = (data.contacts || []).slice().reverse();
 
-      tabContacts.addEventListener('click', () => showTab('contacts'));
-      tabWorkers.addEventListener('click', () => showTab('workers'));
-      tabServices.addEventListener('click', () => showTab('services'));
-      tabShowcase.addEventListener('click', () => showTab('showcase'));
+        contactsSummary.textContent = `${contacts.length} total request${contacts.length === 1 ? '' : 's'}`;
 
-      async function fetchContacts() {
-        try {
-          const response = await fetch(`${API_BASE_URL}/api/contact/list?t=${Date.now()}`, {
-            headers: {
-              'Authorization': getAuthHeader(adminUser, adminPass)
-            }
-          });
+        if (!contacts.length) {
+          contactList.innerHTML = '<div class="empty">No contact requests yet.</div>';
+          return;
+        }
 
-          if (!response.ok) {
-            throw new Error('Unauthorized');
-          }
-
-          const data = await response.json();
-          const contacts = (data.contacts || []).slice().reverse();
-
-          contactsSummary.textContent = `${contacts.length} total request${contacts.length === 1 ? '' : 's'}`;
-
-          if (!contacts.length) {
-            contactList.innerHTML = '<div class="empty">No contact requests yet.</div>';
-            return;
-          }
-
-          contactList.innerHTML = `
+        contactList.innerHTML = `
             <table>
               <thead>
                 <tr>
@@ -364,73 +423,73 @@
             </table>
           `;
 
-          document.querySelectorAll('select[data-contact-id]').forEach((select) => {
-            select.addEventListener('change', async (event) => {
-              const id = event.target.getAttribute('data-contact-id');
-              const status = event.target.value;
+        document.querySelectorAll('select[data-contact-id]').forEach((select) => {
+          select.addEventListener('change', async (event) => {
+            const id = event.target.getAttribute('data-contact-id');
+            const status = event.target.value;
 
-              const updateResponse = await fetch(`${API_BASE_URL}/api/contact/${id}/status`, {
-                method: 'PUT',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': getAuthHeader(adminUser, adminPass)
-                },
-                body: JSON.stringify({ status })
-              });
-
-              const result = await updateResponse.json();
-              alert(result.message || 'Status updated');
-              fetchContacts();
+            const updateResponse = await fetch(`${API_BASE_URL}/api/contact/${id}/status`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': getAuthHeader(adminUser, adminPass)
+              },
+              body: JSON.stringify({ status })
             });
+
+            const result = await updateResponse.json();
+            alert(result.message || 'Status updated');
+            fetchContacts();
           });
+        });
 
-          document.querySelectorAll('button[data-delete-contact-id]').forEach((button) => {
-            button.addEventListener('click', async (event) => {
-              const id = event.target.getAttribute('data-delete-contact-id');
-              if (!confirm('Delete this contact request?')) return;
+        document.querySelectorAll('button[data-delete-contact-id]').forEach((button) => {
+          button.addEventListener('click', async (event) => {
+            const id = event.target.getAttribute('data-delete-contact-id');
+            if (!confirm('Delete this contact request?')) return;
 
-              const deleteResponse = await fetch(`${API_BASE_URL}/api/contact/${id}`, {
-                method: 'DELETE',
-                headers: {
-                  'Authorization': getAuthHeader(adminUser, adminPass)
-                }
-              });
-
-              const result = await deleteResponse.json();
-              alert(result.message || 'Deleted');
-              fetchContacts();
+            const deleteResponse = await fetch(`${API_BASE_URL}/api/contact/${id}`, {
+              method: 'DELETE',
+              headers: {
+                'Authorization': getAuthHeader(adminUser, adminPass)
+              }
             });
+
+            const result = await deleteResponse.json();
+            alert(result.message || 'Deleted');
+            fetchContacts();
           });
-        } catch (error) {
-          loginView.style.display = 'block';
-          adminView.style.display = 'none';
-          loginError.textContent = 'Invalid username or password.';
-        }
+        });
+      } catch (error) {
+        loginView.style.display = 'block';
+        adminView.style.display = 'none';
+        loginError.textContent = 'Invalid username or password.';
       }
+    }
 
-      async function fetchWorkers() {
-        try {
-          const response = await fetch(`${API_BASE_URL}/api/career/workers?t=${Date.now()}`, {
-            headers: {
-              'Authorization': getAuthHeader(adminUser, adminPass)
-            }
-          });
-
-          if (!response.ok) {
-            throw new Error('Unauthorized');
+    async function fetchWorkers() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/career/workers?t=${Date.now()}`, {
+          headers: {
+            'Authorization': getAuthHeader(adminUser, adminPass)
           }
+        });
 
-          const data = await response.json();
-          const workers = data.workers || [];
+        if (!response.ok) {
+          throw new Error('Unauthorized');
+        }
 
-          adminSummary.textContent = `${workers.length} total applicant${workers.length === 1 ? '' : 's'}`;
+        const data = await response.json();
+        const workers = data.workers || [];
 
-          if (!workers.length) {
-            workerList.innerHTML = '<div class="empty">No helper registrations yet.</div>';
-            return;
-          }
+        adminSummary.textContent = `${workers.length} total applicant${workers.length === 1 ? '' : 's'}`;
 
-          workerList.innerHTML = `
+        if (!workers.length) {
+          workerList.innerHTML = '<div class="empty">No helper registrations yet.</div>';
+          return;
+        }
+
+        workerList.innerHTML = `
             <table>
               <thead>
                 <tr>
@@ -482,73 +541,73 @@
             </table>
           `;
 
-          document.querySelectorAll('select[data-id]').forEach((select) => {
-            select.addEventListener('change', async (event) => {
-              const id = event.target.getAttribute('data-id');
-              const status = event.target.value;
+        document.querySelectorAll('select[data-id]').forEach((select) => {
+          select.addEventListener('change', async (event) => {
+            const id = event.target.getAttribute('data-id');
+            const status = event.target.value;
 
-              const updateResponse = await fetch(`${API_BASE_URL}/api/career/${id}/status`, {
-                method: 'PUT',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': getAuthHeader(adminUser, adminPass)
-                },
-                body: JSON.stringify({ status })
-              });
-
-              const result = await updateResponse.json();
-              alert(result.message || 'Status updated');
-              fetchWorkers();
+            const updateResponse = await fetch(`${API_BASE_URL}/api/career/${id}/status`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': getAuthHeader(adminUser, adminPass)
+              },
+              body: JSON.stringify({ status })
             });
+
+            const result = await updateResponse.json();
+            alert(result.message || 'Status updated');
+            fetchWorkers();
           });
+        });
 
-          document.querySelectorAll('button[data-delete-worker-id]').forEach((button) => {
-            button.addEventListener('click', async (event) => {
-              const id = event.target.getAttribute('data-delete-worker-id');
-              if (!confirm('Delete this helper application?')) return;
+        document.querySelectorAll('button[data-delete-worker-id]').forEach((button) => {
+          button.addEventListener('click', async (event) => {
+            const id = event.target.getAttribute('data-delete-worker-id');
+            if (!confirm('Delete this helper application?')) return;
 
-              const deleteResponse = await fetch(`${API_BASE_URL}/api/career/${id}`, {
-                method: 'DELETE',
-                headers: {
-                  'Authorization': getAuthHeader(adminUser, adminPass)
-                }
-              });
-
-              const result = await deleteResponse.json();
-              alert(result.message || 'Deleted');
-              fetchWorkers();
+            const deleteResponse = await fetch(`${API_BASE_URL}/api/career/${id}`, {
+              method: 'DELETE',
+              headers: {
+                'Authorization': getAuthHeader(adminUser, adminPass)
+              }
             });
+
+            const result = await deleteResponse.json();
+            alert(result.message || 'Deleted');
+            fetchWorkers();
           });
-        } catch (error) {
-          loginView.style.display = 'block';
-          adminView.style.display = 'none';
-          loginError.textContent = 'Invalid username or password.';
-        }
+        });
+      } catch (error) {
+        loginView.style.display = 'block';
+        adminView.style.display = 'none';
+        loginError.textContent = 'Invalid username or password.';
       }
+    }
 
-      async function fetchServices() {
-        try {
-          const response = await fetch(`${API_BASE_URL}/api/services?t=${Date.now()}`, {
-            headers: {
-              'Authorization': getAuthHeader(adminUser, adminPass)
-            }
-          });
-
-          if (!response.ok) {
-            throw new Error('Unauthorized');
+    async function fetchServices() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/services?t=${Date.now()}`, {
+          headers: {
+            'Authorization': getAuthHeader(adminUser, adminPass)
           }
+        });
 
-          const data = await response.json();
-          const services = (data.services || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+        if (!response.ok) {
+          throw new Error('Unauthorized');
+        }
 
-          servicesSummary.textContent = `${services.length} total service${services.length === 1 ? '' : 's'}`;
+        const data = await response.json();
+        const services = (data.services || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
 
-          if (!services.length) {
-            serviceList.innerHTML = '<div class="empty">No services yet.</div>';
-            return;
-          }
+        servicesSummary.textContent = `${services.length} total service${services.length === 1 ? '' : 's'}`;
 
-          serviceList.innerHTML = `
+        if (!services.length) {
+          serviceList.innerHTML = '<div class="empty">No services yet.</div>';
+          return;
+        }
+
+        serviceList.innerHTML = `
             <table>
               <thead>
                 <tr>
@@ -582,121 +641,121 @@
             </table>
           `;
 
-          async function updateService(id, payload) {
-            const updateResponse = await fetch(`${API_BASE_URL}/api/admin/services/${id}`, {
-              method: 'PUT',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': getAuthHeader(adminUser, adminPass)
-              },
-              body: JSON.stringify(payload)
-            });
-            const result = await updateResponse.json();
-            if (!updateResponse.ok) {
-              alert(result.message || 'Could not update service.');
-            }
-            fetchServices();
-          }
-
-          document.querySelectorAll('.service-order-input').forEach((input) => {
-            input.addEventListener('change', (event) => {
-              const id = event.target.getAttribute('data-service-id');
-              updateService(id, { order: Number(event.target.value) });
-            });
-          });
-
-          document.querySelectorAll('select[data-service-country-id]').forEach((select) => {
-            select.addEventListener('change', (event) => {
-              const id = event.target.getAttribute('data-service-country-id');
-              updateService(id, { country: event.target.value });
-            });
-          });
-
-          document.querySelectorAll('button[data-delete-service-id]').forEach((button) => {
-            button.addEventListener('click', async (event) => {
-              const id = event.target.getAttribute('data-delete-service-id');
-              if (!confirm('Delete this service?')) return;
-
-              const deleteResponse = await fetch(`${API_BASE_URL}/api/admin/services/${id}`, {
-                method: 'DELETE',
-                headers: {
-                  'Authorization': getAuthHeader(adminUser, adminPass)
-                }
-              });
-
-              const result = await deleteResponse.json();
-              alert(result.message || 'Deleted');
-              fetchServices();
-            });
-          });
-        } catch (error) {
-          loginView.style.display = 'block';
-          adminView.style.display = 'none';
-          loginError.textContent = 'Invalid username or password.';
-        }
-      }
-
-      addServiceForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        addServiceError.textContent = '';
-
-        const payload = {
-          name: document.getElementById('newServiceName').value.trim(),
-          slug: document.getElementById('newServiceSlug').value.trim(),
-          country: document.getElementById('newServiceCountry').value,
-          icon: document.getElementById('newServiceIcon').value.trim(),
-          image: document.getElementById('newServiceImage').value.trim(),
-          order: Number(document.getElementById('newServiceOrder').value) || undefined,
-          description: document.getElementById('newServiceDescription').value.trim()
-        };
-
-        try {
-          const response = await fetch(`${API_BASE_URL}/api/admin/services`, {
-            method: 'POST',
+        async function updateService(id, payload) {
+          const updateResponse = await fetch(`${API_BASE_URL}/api/admin/services/${id}`, {
+            method: 'PUT',
             headers: {
               'Content-Type': 'application/json',
               'Authorization': getAuthHeader(adminUser, adminPass)
             },
             body: JSON.stringify(payload)
           });
-
-          const result = await response.json();
-
-          if (!response.ok) {
-            addServiceError.textContent = result.message || 'Could not add service.';
-            return;
+          const result = await updateResponse.json();
+          if (!updateResponse.ok) {
+            alert(result.message || 'Could not update service.');
           }
-
-          addServiceForm.reset();
           fetchServices();
-        } catch (error) {
-          addServiceError.textContent = 'Something went wrong. Please try again.';
         }
-      });
 
-      async function fetchShowcase() {
-        try {
-          const response = await fetch(`${API_BASE_URL}/api/showcase?t=${Date.now()}`, {
-            headers: {
-              'Authorization': getAuthHeader(adminUser, adminPass)
-            }
+        document.querySelectorAll('.service-order-input').forEach((input) => {
+          input.addEventListener('change', (event) => {
+            const id = event.target.getAttribute('data-service-id');
+            updateService(id, { order: Number(event.target.value) });
           });
+        });
 
-          if (!response.ok) {
-            throw new Error('Unauthorized');
+        document.querySelectorAll('select[data-service-country-id]').forEach((select) => {
+          select.addEventListener('change', (event) => {
+            const id = event.target.getAttribute('data-service-country-id');
+            updateService(id, { country: event.target.value });
+          });
+        });
+
+        document.querySelectorAll('button[data-delete-service-id]').forEach((button) => {
+          button.addEventListener('click', async (event) => {
+            const id = event.target.getAttribute('data-delete-service-id');
+            if (!confirm('Delete this service?')) return;
+
+            const deleteResponse = await fetch(`${API_BASE_URL}/api/admin/services/${id}`, {
+              method: 'DELETE',
+              headers: {
+                'Authorization': getAuthHeader(adminUser, adminPass)
+              }
+            });
+
+            const result = await deleteResponse.json();
+            alert(result.message || 'Deleted');
+            fetchServices();
+          });
+        });
+      } catch (error) {
+        loginView.style.display = 'block';
+        adminView.style.display = 'none';
+        loginError.textContent = 'Invalid username or password.';
+      }
+    }
+
+    addServiceForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      addServiceError.textContent = '';
+
+      const payload = {
+        name: document.getElementById('newServiceName').value.trim(),
+        slug: document.getElementById('newServiceSlug').value.trim(),
+        country: document.getElementById('newServiceCountry').value,
+        icon: document.getElementById('newServiceIcon').value.trim(),
+        image: document.getElementById('newServiceImage').value.trim(),
+        order: Number(document.getElementById('newServiceOrder').value) || undefined,
+        description: document.getElementById('newServiceDescription').value.trim()
+      };
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/admin/services`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': getAuthHeader(adminUser, adminPass)
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          addServiceError.textContent = result.message || 'Could not add service.';
+          return;
+        }
+
+        addServiceForm.reset();
+        fetchServices();
+      } catch (error) {
+        addServiceError.textContent = 'Something went wrong. Please try again.';
+      }
+    });
+
+    async function fetchShowcase() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/showcase?t=${Date.now()}`, {
+          headers: {
+            'Authorization': getAuthHeader(adminUser, adminPass)
           }
+        });
 
-          const data = await response.json();
-          const showcase = (data.showcase || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+        if (!response.ok) {
+          throw new Error('Unauthorized');
+        }
 
-          showcaseSummary.textContent = `${showcase.length} total showcase entr${showcase.length === 1 ? 'y' : 'ies'}`;
+        const data = await response.json();
+        const showcase = (data.showcase || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
 
-          if (!showcase.length) {
-            showcaseListEl.innerHTML = '<div class="empty">No showcase entries yet.</div>';
-            return;
-          }
+        showcaseSummary.textContent = `${showcase.length} total showcase entr${showcase.length === 1 ? 'y' : 'ies'}`;
 
-          showcaseListEl.innerHTML = `
+        if (!showcase.length) {
+          showcaseListEl.innerHTML = '<div class="empty">No showcase entries yet.</div>';
+          return;
+        }
+
+        showcaseListEl.innerHTML = `
             <table>
               <thead>
                 <tr>
@@ -727,150 +786,242 @@
             </table>
           `;
 
-          document.querySelectorAll('.showcase-order-input').forEach((input) => {
-            input.addEventListener('change', async (event) => {
-              const id = event.target.getAttribute('data-showcase-id');
-              const updateResponse = await fetch(`${API_BASE_URL}/api/admin/showcase/${id}`, {
-                method: 'PUT',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': getAuthHeader(adminUser, adminPass)
-                },
-                body: JSON.stringify({ order: Number(event.target.value) })
-              });
-              const result = await updateResponse.json();
-              if (!updateResponse.ok) {
-                alert(result.message || 'Could not update entry.');
+        document.querySelectorAll('.showcase-order-input').forEach((input) => {
+          input.addEventListener('change', async (event) => {
+            const id = event.target.getAttribute('data-showcase-id');
+            const updateResponse = await fetch(`${API_BASE_URL}/api/admin/showcase/${id}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': getAuthHeader(adminUser, adminPass)
+              },
+              body: JSON.stringify({ order: Number(event.target.value) })
+            });
+            const result = await updateResponse.json();
+            if (!updateResponse.ok) {
+              alert(result.message || 'Could not update entry.');
+            }
+            fetchShowcase();
+          });
+        });
+
+        document.querySelectorAll('button[data-delete-showcase-id]').forEach((button) => {
+          button.addEventListener('click', async (event) => {
+            const id = event.target.getAttribute('data-delete-showcase-id');
+            if (!confirm('Delete this showcase entry?')) return;
+
+            const deleteResponse = await fetch(`${API_BASE_URL}/api/admin/showcase/${id}`, {
+              method: 'DELETE',
+              headers: {
+                'Authorization': getAuthHeader(adminUser, adminPass)
               }
-              fetchShowcase();
             });
+
+            const result = await deleteResponse.json();
+            alert(result.message || 'Deleted');
+            fetchShowcase();
           });
-
-          document.querySelectorAll('button[data-delete-showcase-id]').forEach((button) => {
-            button.addEventListener('click', async (event) => {
-              const id = event.target.getAttribute('data-delete-showcase-id');
-              if (!confirm('Delete this showcase entry?')) return;
-
-              const deleteResponse = await fetch(`${API_BASE_URL}/api/admin/showcase/${id}`, {
-                method: 'DELETE',
-                headers: {
-                  'Authorization': getAuthHeader(adminUser, adminPass)
-                }
-              });
-
-              const result = await deleteResponse.json();
-              alert(result.message || 'Deleted');
-              fetchShowcase();
-            });
-          });
-        } catch (error) {
-          loginView.style.display = 'block';
-          adminView.style.display = 'none';
-          loginError.textContent = 'Invalid username or password.';
-        }
+        });
+      } catch (error) {
+        loginView.style.display = 'block';
+        adminView.style.display = 'none';
+        loginError.textContent = 'Invalid username or password.';
       }
+    }
 
-      addShowcaseForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        addShowcaseError.textContent = '';
+    addShowcaseForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      addShowcaseError.textContent = '';
 
-        const payload = {
-          name: document.getElementById('newShowcaseName').value.trim(),
-          role: document.getElementById('newShowcaseRole').value.trim(),
-          rating: Number(document.getElementById('newShowcaseRating').value),
-          photo: document.getElementById('newShowcasePhoto').value.trim(),
-          order: Number(document.getElementById('newShowcaseOrder').value) || undefined,
-          blurb: document.getElementById('newShowcaseBlurb').value.trim()
-        };
+      const payload = {
+        name: document.getElementById('newShowcaseName').value.trim(),
+        role: document.getElementById('newShowcaseRole').value.trim(),
+        rating: Number(document.getElementById('newShowcaseRating').value),
+        photo: document.getElementById('newShowcasePhoto').value.trim(),
+        order: Number(document.getElementById('newShowcaseOrder').value) || undefined,
+        blurb: document.getElementById('newShowcaseBlurb').value.trim()
+      };
 
-        try {
-          const response = await fetch(`${API_BASE_URL}/api/admin/showcase`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': getAuthHeader(adminUser, adminPass)
-            },
-            body: JSON.stringify(payload)
-          });
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/admin/showcase`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': getAuthHeader(adminUser, adminPass)
+          },
+          body: JSON.stringify(payload)
+        });
 
-          const result = await response.json();
+        const result = await response.json();
 
-          if (!response.ok) {
-            addShowcaseError.textContent = result.message || 'Could not add showcase entry.';
-            return;
-          }
-
-          addShowcaseForm.reset();
-          fetchShowcase();
-        } catch (error) {
-          addShowcaseError.textContent = 'Something went wrong. Please try again.';
-        }
-      });
-
-      function showAdminPanel() {
-        loginView.style.display = 'none';
-        adminView.style.display = 'block';
-        showTab('contacts');
-        fetchContacts();
-        fetchWorkers();
-        fetchServices();
-        fetchShowcase();
-        clearInterval(window.anyworkRefreshTimer);
-        window.anyworkRefreshTimer = setInterval(() => {
-          fetchContacts();
-          fetchWorkers();
-        }, 5000);
-      }
-
-      async function attemptLogin() {
-        adminUser = usernameInput.value.trim();
-        adminPass = passwordInput.value.trim();
-
-        if (!adminUser || !adminPass) {
-          loginError.textContent = 'Please enter both username and password.';
+        if (!response.ok) {
+          addShowcaseError.textContent = result.message || 'Could not add showcase entry.';
           return;
         }
 
-        sessionStorage.setItem('anywork_admin_user', adminUser);
-        sessionStorage.setItem('anywork_admin_pass', adminPass);
-
-        const testResponse = await fetch(`${API_BASE_URL}/api/career/workers?t=${Date.now()}`, {
-          headers: {
-            'Authorization': getAuthHeader(adminUser, adminPass)
-          }
-        });
-
-        if (testResponse.ok) {
-          showAdminPanel();
-        } else {
-          loginError.textContent = 'Invalid username or password.';
-        }
+        addShowcaseForm.reset();
+        fetchShowcase();
+      } catch (error) {
+        addShowcaseError.textContent = 'Something went wrong. Please try again.';
       }
+    });
 
-      loginButton.addEventListener('click', attemptLogin);
-      usernameInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') attemptLogin();
-      });
-      passwordInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') attemptLogin();
-      });
-
-      async function tryStoredSession() {
-        if (!adminUser || !adminPass) return;
-
-        const testResponse = await fetch(`${API_BASE_URL}/api/career/workers?t=${Date.now()}`, {
+    async function fetchReviews() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/admin/reviews`, {
           headers: { 'Authorization': getAuthHeader(adminUser, adminPass) }
         });
 
-        if (testResponse.ok) {
-          showAdminPanel();
-        } else {
-          sessionStorage.removeItem('anywork_admin_user');
-          sessionStorage.removeItem('anywork_admin_pass');
+        if (!response.ok) throw new Error('Could not load reviews');
+        const data = await response.json();
+        const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+
+        reviewsSummary.textContent = `${reviews.length} review${reviews.length === 1 ? '' : 's'} in moderation`;
+
+        if (!reviews.length) {
+          reviewsList.innerHTML = '<div class="empty">No customer reviews submitted yet.</div>';
+          return;
         }
+
+        reviewsList.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Country</th>
+                <th>Service</th>
+                <th>Rating</th>
+                <th>Review</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reviews.map(review => `
+                <tr>
+                  <td>${escapeHtml(review.createdAt ? new Date(review.createdAt).toLocaleString() : '')}</td>
+                  <td>${escapeHtml(review.name)}<br><small>${escapeHtml(review.email)}</small></td>
+                  <td>${escapeHtml(review.country)}</td>
+                  <td>${escapeHtml(review.service)}</td>
+                  <td>${escapeHtml(review.rating)} / 5</td>
+                  <td>${escapeHtml(review.review)}</td>
+                  <td>${escapeHtml(review.status)}</td>
+                  <td>
+                    ${review.status !== 'approved' ? `<button type="button" class="review-action approve" data-review-status="approved" data-review-id="${review.id}">Approve</button>` : ''}
+                    ${review.status !== 'rejected' ? `<button type="button" class="review-action reject" data-review-status="rejected" data-review-id="${review.id}">Reject</button>` : ''}
+                    <button type="button" class="delete-btn" data-delete-review-id="${review.id}">Discard</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        document.querySelectorAll('[data-review-status]').forEach(button => {
+          button.addEventListener('click', async () => {
+            const id = button.getAttribute('data-review-id');
+            const status = button.getAttribute('data-review-status');
+            const response = await fetch(`${API_BASE_URL}/api/admin/reviews/${id}/status`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': getAuthHeader(adminUser, adminPass)
+              },
+              body: JSON.stringify({ status })
+            });
+            const result = await response.json();
+            if (!response.ok) alert(result.message || 'Could not update review');
+            fetchReviews();
+          });
+        });
+
+        document.querySelectorAll('[data-delete-review-id]').forEach(button => {
+          button.addEventListener('click', async () => {
+            const id = button.getAttribute('data-delete-review-id');
+            if (!confirm('Discard and permanently delete this review?')) return;
+            const response = await fetch(`${API_BASE_URL}/api/admin/reviews/${id}`, {
+              method: 'DELETE',
+              headers: { 'Authorization': getAuthHeader(adminUser, adminPass) }
+            });
+            const result = await response.json();
+            if (!response.ok) alert(result.message || 'Could not delete review');
+            fetchReviews();
+          });
+        });
+      } catch (error) {
+        reviewsSummary.textContent = 'Could not load reviews.';
+        reviewsList.innerHTML = '<div class="empty">Review moderation is unavailable.</div>';
+      }
+    }
+
+    function showAdminPanel() {
+      loginView.style.display = 'none';
+      adminView.style.display = 'block';
+      showTab('contacts');
+      fetchContacts();
+      fetchWorkers();
+      fetchServices();
+      fetchShowcase();
+      fetchReviews();
+      clearInterval(window.anyworkRefreshTimer);
+      window.anyworkRefreshTimer = setInterval(() => {
+        fetchContacts();
+        fetchWorkers();
+        fetchReviews();
+      }, 5000);
+    }
+
+    async function attemptLogin() {
+      adminUser = usernameInput.value.trim();
+      adminPass = passwordInput.value.trim();
+
+      if (!adminUser || !adminPass) {
+        loginError.textContent = 'Please enter both username and password.';
+        return;
       }
 
-      tryStoredSession();
-    </script>
-  </body>
+      sessionStorage.setItem('anywork_admin_user', adminUser);
+      sessionStorage.setItem('anywork_admin_pass', adminPass);
+
+      const testResponse = await fetch(`${API_BASE_URL}/api/career/workers?t=${Date.now()}`, {
+        headers: {
+          'Authorization': getAuthHeader(adminUser, adminPass)
+        }
+      });
+
+      if (testResponse.ok) {
+        showAdminPanel();
+      } else {
+        loginError.textContent = 'Invalid username or password.';
+      }
+    }
+
+    loginButton.addEventListener('click', attemptLogin);
+    usernameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') attemptLogin();
+    });
+    passwordInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') attemptLogin();
+    });
+
+    async function tryStoredSession() {
+      if (!adminUser || !adminPass) return;
+
+      const testResponse = await fetch(`${API_BASE_URL}/api/career/workers?t=${Date.now()}`, {
+        headers: { 'Authorization': getAuthHeader(adminUser, adminPass) }
+      });
+
+      if (testResponse.ok) {
+        showAdminPanel();
+      } else {
+        sessionStorage.removeItem('anywork_admin_user');
+        sessionStorage.removeItem('anywork_admin_pass');
+      }
+    }
+
+    tryStoredSession();
+  </script>
+</body>
+
 </html>
